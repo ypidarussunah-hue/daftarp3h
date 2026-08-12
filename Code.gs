@@ -13,8 +13,8 @@
  *  WAJIB DIISI sebelum deploy — lihat SETUP-BACKEND.md untuk cara mendapatkan nilainya:
  */
 
-const SHEET_ID = 'ISI_ID_GOOGLE_SHEET_ANDA_DI_SINI';
-const DRIVE_FOLDER_ID = 'ISI_ID_FOLDER_DRIVE_ANDA_DI_SINI';
+const SHEET_ID = '1w80s2D0d9HpAhiiTX4MrEVYMW-0Z2eYVi7dYn00FMlI';
+const DRIVE_FOLDER_ID = '1k09qFgAAeJEb7QC2oiJmyJjdIQTIDgR1';
 const SHEET_NAME = 'Pendaftaran';
 const NOTIF_EMAIL = 'ypidarussunah@gmail.com'; // kosongkan '' kalau tidak mau notifikasi email
 const TIMEZONE = 'GMT+7';
