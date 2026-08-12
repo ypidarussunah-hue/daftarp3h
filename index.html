@@ -190,7 +190,36 @@
   input:focus,select:focus{outline:2px solid var(--forest-soft);border-color:var(--forest-soft);}
   .submit{margin-top:6px;background:var(--forest);color:#fff;border:none;padding:15px;border-radius:12px;font-weight:800;font-size:15.5px;cursor:pointer;}
   .submit:hover{background:var(--forest-soft);}
+  .submit:disabled{opacity:.6;cursor:not-allowed;}
   .disclaimer{font-size:12px;color:var(--muted);margin-top:8px;}
+
+  /* Upload dokumen */
+  .upload-section{border-top:1.5px dashed var(--line);margin-top:8px;padding-top:16px;}
+  .upload-section > .upload-title{font-size:14px;font-weight:800;color:var(--forest);margin-bottom:2px;}
+  .upload-section > .upload-sub{font-size:12.5px;color:var(--muted);margin-bottom:12px;}
+  .file-field{margin-bottom:12px;}
+  .file-drop{
+    position:relative;border:1.5px dashed var(--line);border-radius:10px;
+    padding:14px;background:#fff;display:flex;align-items:center;gap:12px;
+    transition:.2s;cursor:pointer;
+  }
+  .file-drop:hover,.file-drop.dragover{border-color:var(--forest-soft);background:rgba(46,108,176,.05);}
+  .file-drop.filled{border-color:var(--green);background:rgba(30,123,62,.05);}
+  .file-drop.error{border-color:#D8452C;background:rgba(216,69,44,.05);}
+  .file-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+  .file-drop .ico{width:38px;height:38px;border-radius:10px;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;}
+  .file-drop.filled .ico{background:var(--green);}
+  .file-drop .txt{flex:1;min-width:0;}
+  .file-drop .txt .fname{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .file-drop .txt .fhint{font-size:11.5px;color:var(--muted);}
+  .file-note{font-size:11px;color:var(--muted);margin-top:4px;}
+  .file-note.error{color:#D8452C;font-weight:700;}
+
+  .form-msg{display:none;padding:12px 14px;border-radius:10px;font-size:13.5px;font-weight:600;margin-top:6px;}
+  .form-msg.show{display:block;}
+  .form-msg.ok{background:rgba(30,123,62,.1);color:var(--green);border:1px solid rgba(30,123,62,.3);}
+  .form-msg.err{background:rgba(216,69,44,.1);color:#D8452C;border:1px solid rgba(216,69,44,.3);}
+  .hp-field{position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;}
 
   footer{background:var(--forest-deep);color:#cfe6dc;padding:44px 24px 24px;}
   .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;}
@@ -242,7 +271,6 @@
       <a href="#proses">Proses</a>
       <a href="#insentif">Insentif</a>
       <a href="#faq">FAQ</a>
-      <a href="https://tutorp3hdarussunah.netlify.app/" target="_blank">Portal Tutor P3H ↗</a>
     </nav>
     <div class="navcta">
       <a href="#daftar" class="btn btn-primary">Daftar GRATIS</a>
@@ -434,25 +462,26 @@
           <li><span class="ico">✓</span> Full Service Pendampingan</li>
         </ul>
       </div>
-      <form>
+      <form id="form-p3h" name="pendaftaran-p3h" method="POST">
+        <p class="hp-field"><label>Jangan diisi: <input name="bot-field" id="bot-field" autocomplete="off" tabindex="-1"></label></p>
         <div>
           <label>Nama Lengkap (Sesuai KTP)</label>
-          <input type="text" placeholder="Contoh: Ahmad Fauzi" required>
+          <input type="text" name="nama_lengkap" placeholder="Contoh: Ahmad Fauzi" required>
         </div>
         <div class="grid2">
           <div>
             <label>Nomor WhatsApp</label>
-            <input type="tel" placeholder="0812xxxxxxxx" required>
+            <input type="tel" name="whatsapp" placeholder="0812xxxxxxxx" required>
           </div>
           <div>
             <label>Email (opsional)</label>
-            <input type="email" placeholder="nama@email.com">
+            <input type="email" name="email" placeholder="nama@email.com">
           </div>
         </div>
         <div class="grid2">
           <div>
             <label>Provinsi Domisili</label>
-            <select required>
+            <select name="provinsi" required>
               <option value="">Pilih Provinsi...</option>
               <option>Aceh</option><option>Sumatera Utara</option><option>Sumatera Barat</option><option>Riau</option>
               <option>Kepulauan Riau</option><option>Jambi</option><option>Sumatera Selatan</option><option>Bangka Belitung</option>
@@ -469,20 +498,79 @@
           </div>
           <div>
             <label>Kota/Kabupaten Domisili</label>
-            <input type="text" placeholder="Contoh: Bekasi" required>
+            <input type="text" name="kota_kabupaten" placeholder="Contoh: Bekasi" required>
           </div>
         </div>
         <div>
           <label>Pendidikan Terakhir</label>
-          <select required>
+          <select name="pendidikan" required>
             <option value="">Pilih...</option>
             <option>Minimal SMA/Sederajat</option>
             <option>Diploma (D3)</option>
             <option>Sarjana (S1)</option>
           </select>
         </div>
-        <button type="submit" class="submit">Kirim Data Pendaftaran</button>
-        <p class="disclaimer">Dengan mengirim formulir ini, Anda menyetujui data digunakan LP3H Darussunah untuk proses seleksi & pelatihan P3H sesuai Pakta Integritas.</p>
+
+        <div class="upload-section">
+          <div class="upload-title">Upload Dokumen Persyaratan</div>
+          <div class="upload-sub">Format JPG/PNG/PDF, maksimal 5MB per file. Pastikan foto jelas &amp; tidak terpotong.</div>
+
+          <div class="file-field">
+            <label for="f_ktp">Foto KTP (tepi kartu terlihat jelas, tidak terpotong)</label>
+            <label class="file-drop" id="drop_ktp">
+              <span class="ico">🪪</span>
+              <span class="txt">
+                <span class="fname" data-default="Klik atau seret file KTP di sini">Klik atau seret file KTP di sini</span>
+                <span class="fhint">JPG, PNG, atau PDF · maks 5MB</span>
+              </span>
+              <input type="file" id="f_ktp" name="foto_ktp" accept="image/jpeg,image/png,application/pdf" required>
+            </label>
+            <div class="file-note" data-note-for="f_ktp"></div>
+          </div>
+
+          <div class="file-field">
+            <label for="f_rekening">Foto Buku Rekening (Bank Nasional, halaman nama &amp; no. rekening)</label>
+            <label class="file-drop" id="drop_rekening">
+              <span class="ico">🏦</span>
+              <span class="txt">
+                <span class="fname" data-default="Klik atau seret file Buku Rekening di sini">Klik atau seret file Buku Rekening di sini</span>
+                <span class="fhint">JPG, PNG, atau PDF · maks 5MB</span>
+              </span>
+              <input type="file" id="f_rekening" name="foto_buku_rekening" accept="image/jpeg,image/png,application/pdf" required>
+            </label>
+            <div class="file-note" data-note-for="f_rekening"></div>
+          </div>
+
+          <div class="file-field">
+            <label for="f_ijazah">Foto/Scan Ijazah Terakhir</label>
+            <label class="file-drop" id="drop_ijazah">
+              <span class="ico">🎓</span>
+              <span class="txt">
+                <span class="fname" data-default="Klik atau seret file Ijazah di sini">Klik atau seret file Ijazah di sini</span>
+                <span class="fhint">JPG, PNG, atau PDF · maks 5MB</span>
+              </span>
+              <input type="file" id="f_ijazah" name="foto_ijazah" accept="image/jpeg,image/png,application/pdf" required>
+            </label>
+            <div class="file-note" data-note-for="f_ijazah"></div>
+          </div>
+
+          <div class="file-field">
+            <label for="f_pasfoto">Pasfoto untuk ID Card (latar belakang polos, wajah jelas)</label>
+            <label class="file-drop" id="drop_pasfoto">
+              <span class="ico">🙂</span>
+              <span class="txt">
+                <span class="fname" data-default="Klik atau seret Pasfoto di sini">Klik atau seret Pasfoto di sini</span>
+                <span class="fhint">JPG atau PNG · maks 5MB</span>
+              </span>
+              <input type="file" id="f_pasfoto" name="pasfoto_idcard" accept="image/jpeg,image/png" required>
+            </label>
+            <div class="file-note" data-note-for="f_pasfoto"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit" id="btn-submit-p3h">Kirim Data Pendaftaran</button>
+        <div class="form-msg" id="form-msg-p3h"></div>
+        <p class="disclaimer">Dengan mengirim formulir ini, Anda menyetujui data digunakan LP3H Darussunah untuk proses seleksi &amp; pelatihan P3H sesuai Pakta Integritas.</p>
       </form>
     </div>
   </div>
@@ -540,9 +628,182 @@
   });
 </script>
 
-</body>
-</html>
+<script>
+  // ===== Upload dokumen: preview nama file + validasi ukuran/tipe =====
+  (function(){
+    const MAX_SIZE_IMAGE = 12 * 1024 * 1024; // 12MB mentah (akan dikompres otomatis sebelum dikirim)
+    const MAX_SIZE_PDF = 5 * 1024 * 1024;    // 5MB (PDF tidak dikompres)
+    const fields = [
+      {input:'f_ktp', drop:'drop_ktp'},
+      {input:'f_rekening', drop:'drop_rekening'},
+      {input:'f_ijazah', drop:'drop_ijazah'},
+      {input:'f_pasfoto', drop:'drop_pasfoto'}
+    ];
 
+    function formatSize(bytes){
+      if(bytes < 1024*1024) return Math.round(bytes/1024) + ' KB';
+      return (bytes/(1024*1024)).toFixed(1) + ' MB';
+    }
+
+    fields.forEach(f=>{
+      const input = document.getElementById(f.input);
+      const drop = document.getElementById(f.drop);
+      if(!input || !drop) return;
+      const fnameEl = drop.querySelector('.fname');
+      const defaultText = fnameEl.dataset.default;
+      const noteEl = document.querySelector('[data-note-for="'+f.input+'"]');
+
+      function handleFile(){
+        const file = input.files && input.files[0];
+        if(!file){
+          fnameEl.textContent = defaultText;
+          drop.classList.remove('filled','error');
+          if(noteEl){ noteEl.textContent=''; noteEl.classList.remove('error'); }
+          return;
+        }
+        const limit = file.type === 'application/pdf' ? MAX_SIZE_PDF : MAX_SIZE_IMAGE;
+        if(file.size > limit){
+          drop.classList.add('error');
+          drop.classList.remove('filled');
+          fnameEl.textContent = file.name;
+          if(noteEl){
+            noteEl.textContent = 'Ukuran file terlalu besar ('+formatSize(file.size)+'). Maksimal '+formatSize(limit)+', silakan pilih file lain.';
+            noteEl.classList.add('error');
+          }
+          input.value = '';
+          return;
+        }
+        drop.classList.add('filled');
+        drop.classList.remove('error');
+        fnameEl.textContent = file.name + ' (' + formatSize(file.size) + ')';
+        if(noteEl){ noteEl.textContent = 'Siap diunggah ✓'; noteEl.classList.remove('error'); }
+      }
+
+      input.addEventListener('change', handleFile);
+      drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('dragover'); });
+      drop.addEventListener('dragleave', ()=> drop.classList.remove('dragover'));
+      drop.addEventListener('drop', e=>{ drop.classList.remove('dragover'); });
+    });
+  })();
+
+  // ===== Submit form pendaftaran P3H ke backend Google Apps Script =====
+  //
+  // GANTI URL DI BAWAH INI dengan Web App URL hasil deploy Apps Script Anda.
+  // Lihat panduan setup lengkap yang disertakan terpisah (SETUP-BACKEND.md).
+  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwtcCUQzmUrH3bWfmECavR0ZRx9PvTdj6i-NUB4_wybvxiMBVAwxl4iURHaUG51V1m_/exec';
+
+  (function(){
+    const form = document.getElementById('form-p3h');
+    if(!form) return;
+    const btn = document.getElementById('btn-submit-p3h');
+    const msg = document.getElementById('form-msg-p3h');
+    const MAX_DIMENSION = 1600; // px, gambar dikompres dulu sebelum dikirim biar hemat kuota Drive & lebih cepat upload
+
+    function showMsg(type, text){
+      msg.textContent = text;
+      msg.className = 'form-msg show ' + type;
+    }
+
+    // Kompres & convert gambar ke base64 JPEG. PDF dikirim apa adanya (base64 langsung).
+    function fileToPayload(file){
+      return new Promise((resolve, reject)=>{
+        if(!file){ resolve(null); return; }
+        if(file.type === 'application/pdf'){
+          const reader = new FileReader();
+          reader.onload = ()=> resolve({name:file.name, type:file.type, data:reader.result});
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = (e)=>{
+          img.onload = ()=>{
+            let w = img.width, h = img.height;
+            if(w > MAX_DIMENSION || h > MAX_DIMENSION){
+              const ratio = Math.min(MAX_DIMENSION/w, MAX_DIMENSION/h);
+              w = Math.round(w*ratio); h = Math.round(h*ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            resolve({name: file.name.replace(/\.[^.]+$/, '') + '.jpg', type:'image/jpeg', data: dataUrl});
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.className = 'form-msg';
+
+      // Honeypot: kalau field jebakan bot ini terisi, diam-diam batalkan submit
+      const hp = document.getElementById('bot-field');
+      if(hp && hp.value){ return; }
+
+      if(!form.reportValidity()) return;
+
+      if(GAS_WEB_APP_URL.indexOf('PASTE_URL_WEB_APP_ANDA_DI_SINI') !== -1){
+        showMsg('err', '⚠️ Backend belum disetel. Admin: isi GAS_WEB_APP_URL di index.html sesuai panduan SETUP-BACKEND.md.');
+        return;
+      }
+
+      const originalLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Mengirim data...';
+
+      const fd = new FormData(form);
+      Promise.all([
+        fileToPayload(document.getElementById('f_ktp').files[0]),
+        fileToPayload(document.getElementById('f_rekening').files[0]),
+        fileToPayload(document.getElementById('f_ijazah').files[0]),
+        fileToPayload(document.getElementById('f_pasfoto').files[0])
+      ]).then(([ktp, rekening, ijazah, pasfoto])=>{
+        const payload = {
+          nama: fd.get('nama_lengkap') || '',
+          whatsapp: fd.get('whatsapp') || '',
+          email: fd.get('email') || '',
+          provinsi: fd.get('provinsi') || '',
+          kota: fd.get('kota_kabupaten') || '',
+          pendidikan: fd.get('pendidikan') || '',
+          files: { ktp, rekening, ijazah, pasfoto }
+        };
+
+        return fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload) // tanpa header Content-Type khusus -> hindari preflight CORS
+        });
+      })
+      .then(res=> res.json())
+      .then(json=>{
+        if(json.result === 'success'){
+          showMsg('ok', '✅ Pendaftaran berhasil dikirim! Tim LP3H Darussunah akan segera menghubungi Anda via WhatsApp.');
+          form.reset();
+          document.querySelectorAll('.file-drop').forEach(d=>{
+            d.classList.remove('filled','error');
+            d.querySelector('.fname').textContent = d.querySelector('.fname').dataset.default;
+          });
+          document.querySelectorAll('.file-note').forEach(n=>{ n.textContent=''; n.classList.remove('error'); });
+        } else {
+          throw new Error(json.message || 'unknown error');
+        }
+      })
+      .catch((err)=>{
+        console.error(err);
+        showMsg('err', '❌ Gagal mengirim data. Periksa koneksi internet Anda dan coba lagi, atau hubungi kami langsung via WhatsApp.');
+      })
+      .finally(()=>{
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+      });
+    });
+  })();
+</script>
 
 </body>
 </html>
