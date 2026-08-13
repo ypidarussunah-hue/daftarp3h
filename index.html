@@ -221,6 +221,35 @@
   .form-msg.err{background:rgba(216,69,44,.1);color:#D8452C;border:1px solid rgba(216,69,44,.3);}
   .hp-field{position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden;}
 
+  /* Modal notifikasi Portal Tutor P3H */
+  .tutor-modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(15,25,45,.6);
+    z-index:9999;align-items:center;justify-content:center;padding:20px;
+  }
+  .tutor-modal-overlay.show{display:flex;}
+  .tutor-modal{
+    background:#fff;border-radius:16px;max-width:380px;width:100%;
+    padding:28px 24px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);
+    position:relative;
+  }
+  .tutor-modal .icon{
+    width:56px;height:56px;border-radius:50%;background:var(--forest);
+    color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+  }
+  .tutor-modal h3{font-size:17px;color:var(--ink);margin-bottom:10px;}
+  .tutor-modal p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:4px;}
+  .tutor-modal .admin-link{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    background:var(--forest);color:#fff;text-decoration:none;font-weight:700;
+    padding:12px 20px;border-radius:10px;font-size:14.5px;transition:.2s;
+  }
+  .tutor-modal .admin-link:hover{background:var(--forest-soft);}
+  .tutor-modal .close-btn{
+    position:absolute;top:12px;right:14px;background:none;border:none;
+    font-size:22px;color:var(--muted);cursor:pointer;line-height:1;
+  }
+
   footer{background:var(--forest-deep);color:#cfe6dc;padding:44px 24px 24px;}
   .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;}
   .foot-brand{display:flex;gap:12px;align-items:center;margin-bottom:12px;}
@@ -291,7 +320,7 @@
     <div class="stats">
       <div class="stat"><b>1700+</b><span>Sertifikat Halal Terbit</span></div>
       <div class="stat"><b>110+</b><span>Pendamping P3H Aktif</span></div>
-      <div class="stat"><b>Multi-Wilayah</b><span>Cakupan Kerja P3H Nasional</span></div>
+      <div class="stat"><b>Multi-Wilayah</b><span>Cakupan KerjaP3H Nasional </span></div>
     </div>
   </div>
 </section>
@@ -592,7 +621,7 @@
       <div>
         <h4>Tautan</h4>
         <a href="#daftar">Daftar P3H</a>
-        <a href="https://tutorp3hdarussunah.netlify.app/" target="_blank">Portal Tutor P3H ↗</a>
+        <a href="#" onclick="showTutorNotice(event)">Portal Tutor P3H ↗</a>
         <a href="https://ptsp.halal.go.id" target="_blank">SIHALAL / PTSP Halal ↗</a>
       </div>
       <div>
@@ -609,6 +638,33 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/6281386108624?text=Assalamualaikum%20Admin%20LP3H%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20P3H.%20Mohon%20di%20bantu.%20Terimakasih." target="_blank" aria-label="Chat WhatsApp">💬</a>
+
+<div class="tutor-modal-overlay" id="tutorModalOverlay" onclick="if(event.target===this) closeTutorNotice()">
+  <div class="tutor-modal">
+    <button class="close-btn" onclick="closeTutorNotice()" aria-label="Tutup">×</button>
+    <div class="icon">🔒</div>
+    <h3>Halaman Khusus P3H Darussunah</h3>
+    <p>Portal ini hanya untuk Pendamping Proses Produk Halal (P3H) resmi yang sudah terdaftar.</p>
+    <p>Gunakan username &amp; password yang diberikan admin untuk login.</p>
+    <p>Belum punya akses? Hubungi Admin LP3H:</p>
+    <a class="admin-link" href="https://wa.me/6281386108624?text=Assalamualaikum%20Admin%20LP3H%2C%20saya%20ingin%20bertanya%20tentang%20akses%20Portal%20Tutor%20P3H.%20Mohon%20di%20bantu.%20Terimakasih." target="_blank">
+      💬 0813-8610-8624
+    </a>
+  </div>
+</div>
+
+<script>
+  function showTutorNotice(e){
+    if(e) e.preventDefault();
+    document.getElementById('tutorModalOverlay').classList.add('show');
+  }
+  function closeTutorNotice(){
+    document.getElementById('tutorModalOverlay').classList.remove('show');
+  }
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') closeTutorNotice();
+  });
+</script>
 
 <script>
   document.querySelectorAll('.faq-q').forEach(btn=>{
